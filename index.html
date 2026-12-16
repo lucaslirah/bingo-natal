@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bingo de Natal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="snow" class="snow" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <h1 class="title"><span class="star" aria-hidden="true">✦</span> Bingo <em>de Natal</em></h1>
+    <div class="counter" aria-live="polite">
+      <strong id="count">0</strong><span class="of">/ 75</span>
+      <small>bolas sorteadas</small>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage" aria-label="Globo de sorteio">
+      <div class="globe-wrap">
+        <canvas id="globe" class="globe" aria-hidden="true"></canvas>
+        <div class="globe-neck" aria-hidden="true"></div>
+        <div id="outlet" class="globe-outlet" aria-hidden="true"></div>
+        <div class="globe-base" aria-hidden="true"></div>
+      </div>
+
+      <div class="result">
+        <div class="current">
+          <span class="label">Última bola</span>
+          <div id="current-slot" class="slot" aria-live="assertive"></div>
+        </div>
+        <div class="previous">
+          <span class="label">Anteriores</span>
+          <div id="history" class="history"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="board-wrap" aria-label="Painel de números">
+      <div id="board" class="board"></div>
+    </section>
+  </main>
+
+  <footer class="controls">
+    <button id="btn-draw" class="primary" type="button">Sortear <kbd>Espaço</kbd></button>
+    <button id="btn-undo" type="button">Desfazer <kbd>Z</kbd></button>
+    <button id="btn-sound" type="button" aria-pressed="true">Som <kbd>M</kbd></button>
+    <button id="btn-voice" type="button" aria-pressed="true">Voz <kbd>V</kbd></button>
+    <button id="btn-full" type="button">Tela cheia <kbd>F</kbd></button>
+    <button id="btn-reset" class="danger" type="button">Reiniciar</button>
+  </footer>
+
+  <div id="backdrop" class="backdrop" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
