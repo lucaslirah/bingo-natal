@@ -9,6 +9,8 @@ const INK = { B: "#fff", I: "#fff", N: "#2b2006", G: "#fff", O: "#fff" };
 const ALL = Array.from({ length: 75 }, (_, i) => i + 1);
 const STORAGE_KEY = "bingo-natal-v1";
 const MIX_TIME = 3500; // ms girando o globo antes de sair a bola
+const SETTLE_TIME = 1100; // ms com o globo parado, bolas assentando
+const EXIT_TIME = 700; // ms da bola sorteada descendo até a abertura
 const TAU = Math.PI * 2;
 
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -66,6 +68,7 @@ class Globe {
     this.ctx = canvas.getContext("2d");
     this.balls = [];
     this.mixing = false;
+    this.exitN = null; // bola que está indo para a abertura
     this.rb = 0.078; // raio da bola relativo ao raio do globo
     this.resize();
     new ResizeObserver(() => this.resize()).observe(canvas);
@@ -145,7 +148,14 @@ class Globe {
       }
       b.x += b.vx * dt;
       b.y += b.vy * dt;
-
+      if (b.n === this.exitN) {
+        // bola sorteada: desliza até a abertura, no fundo do globo
+        const k = Math.min(1, 7 * dt);
+        b.x += (0 - b.x) * k;
+        b.y += (lim - b.y) * k;
+        b.vx *= 0.5;
+        b.vy *= 0.5;
+      }
       const d = Math.hypot(b.x, b.y);
       if (d > lim) {
         const nx = b.x / d;
@@ -540,10 +550,18 @@ async function draw() {
     audio.startRattle();
     await sleep(reducedMotion() ? 300 : MIX_TIME);
 
-    const n = pool[randomInt(pool.length)];
-    globe.remove(n);
+    // O globo para: as bolas caem e assentam antes de uma sair
     globe.mixing = false;
     audio.stopRattle();
+    const n = pool[randomInt(pool.length)];
+    if (!reducedMotion()) {
+      await sleep(SETTLE_TIME);
+      // A bola sorteada desce até a abertura de baixo
+      globe.exitN = n;
+      await sleep(EXIT_TIME);
+    }
+    globe.exitN = null;
+    globe.remove(n);
 
     const flying = await revealBall(n);
     state.drawn.push(n);
@@ -558,6 +576,7 @@ async function draw() {
     if (state.drawn.length === 75) toast("Todas as 75 bolas foram sorteadas!");
   } finally {
     globe.mixing = false;
+    globe.exitN = null;
     audio.stopRattle();
     state.busy = false;
     updateControls();
