@@ -283,15 +283,19 @@ function startSnow(canvas) {
     canvas.width = w * dpr;
     canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.min(90, Math.round((w * h) / 24000));
-    flakes = Array.from({ length: count }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: 0.6 + Math.random() * 1.8,
-      vy: 10 + Math.random() * 28,
-      phase: Math.random() * TAU,
-      a: 0.12 + Math.random() * 0.4,
-    }));
+    const count = Math.min(240, Math.round((w * h) / 8000));
+    flakes = Array.from({ length: count }, () => {
+      const d = Math.random() ** 1.6; // profundidade: 0 = longe e pequeno, 1 = perto e grande
+      return {
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 1.1 + d * 3.4,
+        vy: 28 + d * 62,
+        sway: 10 + d * 22,
+        phase: Math.random() * TAU,
+        a: 0.35 + d * 0.55,
+      };
+    });
   }
 
   let last = performance.now();
@@ -302,10 +306,17 @@ function startSnow(canvas) {
     for (const f of flakes) {
       f.y += f.vy * dt;
       f.phase += dt * 0.8;
-      f.x += Math.sin(f.phase) * 8 * dt;
-      if (f.y > h + 4) {
-        f.y = -4;
+      f.x += Math.sin(f.phase) * f.sway * dt;
+      if (f.y > h + 8) {
+        f.y = -8;
         f.x = Math.random() * w;
+      }
+      if (f.r > 2.6) {
+        // halo suave nos flocos maiores
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r * 2, 0, TAU);
+        ctx.fillStyle = `rgba(255,255,255,${f.a * 0.15})`;
+        ctx.fill();
       }
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, TAU);
