@@ -402,9 +402,40 @@ kbd {
 
 /* Telas em retrato / pequenas */
 @media (max-aspect-ratio: 1/1) {
-  body { overflow: auto; }
-  :root { --globe: min(70vw, 40vh); --current: min(28vw, 16vh); --hist: min(9vw, 6vh); }
-  .layout { grid-template-columns: 1fr; }
+  html, body { height: auto; min-height: 100%; }
+  body { overflow-x: hidden; overflow-y: auto; grid-template-rows: auto auto auto; }
+  :root { --globe: min(66vw, 38vh); --current: min(30vw, 16vh); --hist: min(11vw, 7vh); }
+
+  .top { padding: 2.5vh 5vw 0; flex-wrap: wrap; gap: 0.3em 1em; }
+  .title { font-size: clamp(1.5rem, 7vw, 2.4rem); }
+  .counter { font-size: 1rem; }
+
+  .layout { grid-template-columns: 1fr; gap: 3vh; padding: 2vh 4vw; }
+  .stage { gap: 2.5vh; }
+  .result { gap: 5vw; }
+  .label { font-size: 0.7rem; margin-bottom: 0.8vh; }
+  .history { gap: 1.6vw; }
+  .slot-hint { font-size: 0.75rem; }
+
+  /* Painel: menos margem e números maiores para caber na largura do celular */
+  .board-wrap { padding: 3vw; border-radius: 4vw; }
+  .board { gap: 0.6cqw; }
+  .board-letter { margin-right: 0; font-size: 4.2cqw; }
+  .cell { font-size: 3.2cqw; }
+
+  /* Botões sempre visíveis e fixos no rodapé, sem dicas de teclado */
+  .controls {
+    position: sticky;
+    bottom: 0;
+    opacity: 1;
+    gap: 0.5rem;
+    padding: 1.2vh 4vw calc(1.5vh + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, rgba(5, 14, 11, 0.95) 65%, transparent);
+  }
+  .controls button { font-size: 0.95rem; padding: 0.7em 1.1em; }
+  .controls .primary { flex: 1 0 100%; padding: 0.9em; font-size: 1.1rem; }
+  .controls kbd { display: none; }
+  .toast { bottom: 22vh; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -30,7 +30,7 @@ Basta abrir o `index.html` no Chrome ou no Edge. Não precisa instalar nada.
 
 ## O sorteio
 
-1. As bolas giram e se chocam dentro do globo por cerca de 2 segundos, com um som de chocalho.
+1. As bolas giram e se chocam dentro do globo por cerca de 3,5 segundos, com um som de chocalho.
 2. Uma bola sai pela abertura de baixo e cresce até o centro da tela, enquanto o fundo escurece.
 3. Toca um sino e uma voz em português anuncia a bola (por exemplo, "I, 28").
 4. A bola vai para o espaço "Última bola" e o número acende no painel.

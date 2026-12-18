@@ -8,7 +8,7 @@ const COLORS = { B: "#c4473d", I: "#2e8b5e", N: "#dcae45", G: "#4a7fa8", O: "#9a
 const INK = { B: "#fff", I: "#fff", N: "#2b2006", G: "#fff", O: "#fff" };
 const ALL = Array.from({ length: 75 }, (_, i) => i + 1);
 const STORAGE_KEY = "bingo-natal-v1";
-const MIX_TIME = 2200; // ms girando o globo antes de sair a bola
+const MIX_TIME = 3500; // ms girando o globo antes de sair a bola
 const TAU = Math.PI * 2;
 
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -468,7 +468,12 @@ function toast(msg) {
 /** Bola sai do globo, cresce no centro da tela e depois vai para "Última bola". */
 async function revealBall(n) {
   const reduced = reducedMotion();
-  const S = Math.min(innerHeight * 0.46, innerWidth * 0.38);
+  const portrait = innerWidth < innerHeight;
+  // Em telas verticais (celular) a página rola; volta ao topo para o globo ficar visível
+  if (portrait) scrollTo(0, 0);
+  const S = portrait
+    ? Math.min(innerHeight * 0.4, innerWidth * 0.66)
+    : Math.min(innerHeight * 0.46, innerWidth * 0.38);
   const el = makeBall(n);
   el.classList.add("flying");
   el.style.width = `${S}px`;
